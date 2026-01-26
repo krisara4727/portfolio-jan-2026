@@ -10,10 +10,49 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Github, Code, Layout, ShieldCheck } from "lucide-react";
+import {
+  ExternalLink,
+  Github,
+  Code,
+  Layout,
+  ShieldCheck,
+  Zap,
+} from "lucide-react";
+import Image from "next/image";
 
 export function ProjectsSection() {
   const projects = [
+    {
+      id: "vortex",
+      title: "Project VorteX",
+      description:
+        "High-Concurrency Virtual Waiting Room & Traffic Control System",
+      problem:
+        "Designed to handle massive traffic spikes by offloading excess users to a high-performance, Redis-backed priority queuing system. This project demonstrates high-scale system design and atomic concurrency management.",
+      technologies: [
+        "NestJS",
+        "Redis (Lua)",
+        "Socket.io",
+        "Next.js 14",
+        "Edge Middleware",
+        "Docker",
+      ],
+      features: [
+        "Atomic Concurrency using Redis Lua scripts",
+        "Real-time state synchronization via WebSockets",
+        "Priority Queuing with VIP skip-the-line support",
+        "Edge Traffic Guarding using Next.js Middleware",
+        "Geo-Fencing and Anomalous Behavior Detection",
+        "Mission Control Admin Dashboard for real-time throttling",
+      ],
+      github:
+        "https://github.com/krisara4727/Vortex-High-Concurrency-Virtual-Waiting-Room",
+      link: "http://localhost:3001",
+      icon: Zap,
+      image: "/projects/vortex-dashboard.png",
+      color: "from-cyan-400 via-blue-500 to-purple-600",
+      emoji: "⚡",
+    },
     {
       id: "pathfinding",
       title: "Path Finding Algorithms Visualizer",
@@ -130,33 +169,45 @@ export function ProjectsSection() {
               <Card className="glass overflow-hidden border-primary/10 group hover:shadow-2xl hover:shadow-primary/20 transition-all duration-500">
                 <div className="grid md:grid-cols-2 gap-0">
                   <motion.div
-                    className={`relative h-64 md:h-auto bg-gradient-to-br ${project.color} flex items-center justify-center p-12 overflow-hidden`}
+                    className={`relative h-80 md:h-auto bg-gradient-to-br ${project.color} flex items-center justify-center p-6 overflow-hidden`}
                     whileHover={{ scale: 1.02 }}
                     transition={{ duration: 0.4 }}
                   >
-                    {/* Animated background elements for the project card visual */}
-                    <div className="absolute inset-0 opacity-20">
-                      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.2),transparent_70%)] animate-pulse-glow" />
+                    <div className="absolute inset-0 z-0">
+                      {project.image ? (
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          className="object-contain p-4 opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                        />
+                      ) : (
+                        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.2),transparent_70%)] animate-pulse-glow" />
+                      )}
                     </div>
 
                     <div className="text-center relative z-10">
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.5 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        transition={{
-                          delay: 0.3,
-                          type: "spring",
-                          stiffness: 100,
-                        }}
-                        className="text-9xl mb-6 filter drop-shadow-2xl group-hover:scale-110 transition-transform duration-500"
-                      >
-                        {project.emoji}
-                      </motion.div>
+                      {!project.image && (
+                        <motion.div
+                          initial={{ opacity: 0, scale: 0.5 }}
+                          whileInView={{ opacity: 1, scale: 1 }}
+                          transition={{
+                            delay: 0.3,
+                            type: "spring",
+                            stiffness: 100,
+                          }}
+                          className="text-9xl mb-6 filter drop-shadow-2xl group-hover:scale-110 transition-transform duration-500"
+                        >
+                          {project.emoji}
+                        </motion.div>
+                      )}
                       <div className="px-6 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
                         <p className="text-sm font-bold text-white uppercase tracking-widest">
                           {project.id === "pathfinding"
                             ? "Algorithm Visualizer"
-                            : "Full-Stack System"}
+                            : project.id === "vortex"
+                              ? "System Architecture"
+                              : "Full-Stack System"}
                         </p>
                       </div>
                     </div>
